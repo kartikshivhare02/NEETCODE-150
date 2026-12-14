@@ -59,3 +59,36 @@ public:
         return {};
     }
 };
+
+
+# 15. 3Sum
+#Given an integer array nums, return all the triplets [nums[i], nums[j], nums[k]] such that i != j, i != k, and j != k, and nums[i] + nums[j] + nums[k] == 0. Notice that the solution set must not contain duplicate triplets.
+
+# hashmap optimal 1
+
+class Solution {
+public:
+
+    vector<vector<int>> threeSum(vector<int>& nums) {
+        set<vector<int>> uniqueTriplets;
+        for(int i = 0; i<nums.size();i++){
+            int target = -nums[i];
+            set<int> s;
+
+            for(int j = i+1;j<nums.size();j++){
+                int need = target - nums[j];
+            
+            if(s.find(need) != s.end()){
+                vector<int> triplet ={nums[i],nums[j],need};
+                sort(triplet.begin(),triplet.end());
+                uniqueTriplets.insert(triplet);
+            }
+
+            s.insert(nums[j]);
+            }
+        }
+     vector<vector<int>> ans(uniqueTriplets.begin(),uniqueTriplets.end());
+     return ans;
+
+    }
+
