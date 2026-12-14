@@ -4,8 +4,8 @@ A phrase is a palindrome if, after converting all uppercase letters into lowerca
 Given a string s, return true if it is a palindrome, or false otherwise.
 
  
- class Solution {
- public:
+    class Solution {
+    public:
  
     bool isPalindrome(string s) {
         int l = 0;
@@ -27,8 +27,7 @@ Given a string s, return true if it is a palindrome, or false otherwise.
            }
        }
        return true;
-    }
-};
+    }};
 
 
 # 167. Two Sum II - Input Array Is Sorted 
@@ -38,8 +37,8 @@ Return the indices of the two numbers index1 and index2 as an integer array [ind
 The tests are generated such that there is exactly one solution. You may not use the same element twice.
 Your solution must use only constant extra space.
 
-class Solution {
-public:
+    class Solution {
+    public:
 
     vector<int> twoSum(vector<int>& nums, int target) {
         int i = 0;
@@ -58,8 +57,7 @@ public:
             }
         }
         return {};
-    }
-};
+    }};
 
 
 # 15. 3Sum
@@ -67,8 +65,8 @@ public:
 
 # hashmap optimal 1
 
-class Solution {
-public:
+     class Solution {
+       public:
 
     vector<vector<int>> threeSum(vector<int>& nums) {
         set<vector<int>> uniqueTriplets;
@@ -90,12 +88,11 @@ public:
         }
      vector<vector<int>> ans(uniqueTriplets.begin(),uniqueTriplets.end());
      return ans;
-
-    }
+     }
 
  # optimal 2
- class Solution {
-public:
+     class Solution {
+    public:
 
     vector<vector<int>> threeSum(vector<int>& nums) {
         vector<vector<int>> ans;
@@ -126,8 +123,7 @@ public:
             
         }
         return ans;
-    }
-};
+    }};
 
 # 11. Container With Most Water
 #You are given an integer array height of length n. There are n vertical lines drawn such that the two endpoints of the ith line are (i, 0) and (i, height[i]).
