@@ -1,4 +1,4 @@
-#125. Valid Palindrome
+# 125. Valid Palindrome
 
 A phrase is a palindrome if, after converting all uppercase letters into lowercase letters and removing all non-alphanumeric characters, it reads the same forward and backward. Alphanumeric characters include letters and numbers.
 Given a string s, return true if it is a palindrome, or false otherwise.
@@ -31,7 +31,7 @@ Given a string s, return true if it is a palindrome, or false otherwise.
 };
 
 
-#167. Two Sum II - Input Array Is Sorted 
+# 167. Two Sum II - Input Array Is Sorted 
 #You are given a 1-indexed array of integers numbers that is already sorted in non-decreasing order.
 Find two numbers such that they add up to a specific target number. Let these two numbers be numbers[index1] and numbers[index2] where 1 <= index1 < index2 <= numbers.length.
 Return the indices of the two numbers index1 and index2 as an integer array [index1, index2] of length 2.
@@ -128,3 +128,36 @@ public:
         return ans;
     }
 };
+
+# 11. Container With Most Water
+#You are given an integer array height of length n. There are n vertical lines drawn such that the two endpoints of the ith line are (i, 0) and (i, height[i]).
+Find two lines that together with the x-axis form a container, such that the container contains the most water.
+Return the maximum amount of water a container can store.
+Notice that you may not slant the container.
+
+class Solution {
+public:
+
+    int maxArea(vector<int>& height) {
+        int ans = INT_MIN;
+        int i = 0;
+        int j = height.size()-1;
+        while(i<j){
+            int h = min(height[i],height[j]);
+            int w = j-i;
+            int vol = h*w;
+            ans = max(vol,ans);
+            if(height[i]<height[j]){
+                i++;
+            }
+            else{
+                j--;
+            }
+        }
+        return ans;
+    }
+};
+
+
+
+
