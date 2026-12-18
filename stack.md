@@ -1,7 +1,8 @@
 # 20. Valid Parentheses
 Given a string s containing just the characters '(', ')', '{', '}', '[' and ']', determine if the input string is valid.
-   class Solution {
-    public:
+
+       class Solution {
+     public:
     bool isValid(string s) {
         stack<char> st;
         if(s.length()<=1) return false;
@@ -24,4 +25,4 @@ Given a string s containing just the characters '(', ')', '{', '}', '[' and ']',
       if(st.size()==0) return true;
       else return false;
     }
-};
+    };
