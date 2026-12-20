@@ -113,7 +113,7 @@ Given an array of integers heights representing the histogram's bar height where
         }
         stack<int> s;
         for(int i = 0;i<n;i++ ){
-            while(s.size()>0 && heights[st.top()]>heights[i]){
+            while(s.size()>0 && heights[s.top()]>=heights[i]){
                   s.pop();
             }
             if(!s.empty()) leftsmall[i] = s.top();
@@ -132,8 +132,7 @@ Given an array of integers heights representing the histogram's bar height where
         }
         return ans;
     }
-};
-    
+    };
    
 
 
