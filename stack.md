@@ -91,7 +91,48 @@ space complexity o(2n)
         return ans;
     }
     };
+# Hard
+# 84. Largest Rectangle in Histogram 
+Given an array of integers heights representing the histogram's bar height where the width of each bar is 1, return the area of the largest rectangle in the histogram.
 
+     class Solution {
+    public:
+    
+    int largestRectangleArea(vector<int>& heights) {
+        int n = heights.size();
+        int ans = 0;
+        vector<int> rightsmall(n,n);
+        vector<int> leftsmall(n,-1);
+        stack<int> st;
+        for(int i= n-1;i>=0;i--){
+           while(st.size()>0 && heights[st.top()]>=heights[i]){
+            st.pop();
+           }
+           if(!st.empty()) rightsmall[i] = st.top();
+           st.push(i);
+        }
+        stack<int> s;
+        for(int i = 0;i<n;i++ ){
+            while(s.size()>0 && heights[st.top()]>heights[i]){
+                  s.pop();
+            }
+            if(!s.empty()) leftsmall[i] = s.top();
+            s.push(i);
+        }
+        
+
+
+
+        for(int i = 0;i<heights.size();i++){
+            int r = rightsmall[i];
+            int l = leftsmall[i];
+            int width = r - l -1;
+            int currArea = heights[i]*width;
+            ans = max(currArea,ans);
+        }
+        return ans;
+    }
+};
     
    
 
